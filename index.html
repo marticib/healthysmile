@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthySmile Halloween – Raspallada Digital</title>
+
+    <!-- Google Fonts: Creepster (Halloween) + Nunito (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Creepster&family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- p5.js 2.x -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.0.2/lib/p5.min.js"></script>
+
+    <!-- MediaPipe Tasks-Vision es carrega dinàmicament des de node_modules a sketch.js -->
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ── Splash / Loading screen ── -->
+    <div id="splash">
+      <div id="splash-logo">🎃</div>
+      <h1 id="splash-title">HealthySmile</h1>
+      <p id="splash-subtitle">Halloween Edition</p>
+      <div id="loading-bar-wrap">
+        <div id="loading-bar"></div>
+      </div>
+      <p id="loading-text">Carregant…</p>
+    </div>
+
+    <!-- ── Main UI (hidden until model is ready) ── -->
+    <div id="ui" class="hidden">
+      <!-- Top bar -->
+      <header id="top-bar">
+        <span id="logo-text">🎃 HealthySmile</span>
+        <span id="instruction-text">Obre la boca per activar la <strong>màgia de Halloween!</strong></span>
+      </header>
+
+      <!-- p5 canvas lives here -->
+      <main id="canvas-wrap"></main>
+
+      <!-- Bottom controls -->
+      <footer id="controls">
+        <button id="btn-start">👻 Comença l'aventura!</button>
+
+        <label for="slider-sensitivity">Sensibilitat</label>
+        <input
+          type="range"
+          id="slider-sensitivity"
+          min="0.01"
+          max="0.15"
+          step="0.005"
+          value="0.045"
+        />
+
+        <label for="slider-particles">Partícules</label>
+        <input
+          type="range"
+          id="slider-particles"
+          min="1"
+          max="20"
+          step="1"
+          value="8"
+        />
+
+        <button id="btn-stop" class="danger hidden">🛑 Atura</button>
+      </footer>
+    </div>
+
+    <script src="sketch.js"></script>
+  </body>
+</html>

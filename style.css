@@ -1,0 +1,259 @@
+/* ═══════════════════════════════════════════════
+   HealthySmile Halloween – style.css
+   Paleta: taronja carabassa + violeta fosc + verd malsà
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --bg:        #0d0010;
+  --pumpkin:   #ff6b00;
+  --gold:      #ffc200;
+  --purple:    #6a0dad;
+  --purple-lt: #9b30d9;
+  --green:     #39ff14;
+  --text:      #f0d6b0;
+  --radius:    12px;
+  --transition: 0.3s ease;
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+}
+
+/* ── SPLASH ─────────────────────────────────── */
+#splash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: radial-gradient(ellipse at center, #1c0030 0%, #0d0010 70%);
+  z-index: 100;
+  transition: opacity 0.8s ease;
+}
+
+#splash-logo {
+  font-size: 6rem;
+  animation: pumpkin-bounce 1.2s ease-in-out infinite;
+}
+
+@keyframes pumpkin-bounce {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50%       { transform: translateY(-18px) rotate(5deg); }
+}
+
+#splash-title {
+  font-family: 'Creepster', cursive;
+  font-size: 3.5rem;
+  color: var(--pumpkin);
+  text-shadow: 0 0 20px var(--pumpkin), 0 0 40px #ff3300;
+  letter-spacing: 0.05em;
+}
+
+#splash-subtitle {
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+#loading-bar-wrap {
+  width: 280px;
+  height: 8px;
+  background: #2a0040;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#loading-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--purple), var(--pumpkin), var(--gold));
+  border-radius: 4px;
+  transition: width 0.25s ease;
+}
+
+#loading-text {
+  font-size: 0.85rem;
+  color: #a060c0;
+  letter-spacing: 0.1em;
+}
+
+/* ── MAIN UI ─────────────────────────────────── */
+#ui {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+#ui.hidden { display: none; }
+
+/* Top bar */
+#top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1.5rem;
+  background: rgba(13, 0, 16, 0.85);
+  border-bottom: 2px solid var(--purple);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+
+#logo-text {
+  font-family: 'Creepster', cursive;
+  font-size: 1.6rem;
+  color: var(--pumpkin);
+  text-shadow: 0 0 10px var(--pumpkin);
+  letter-spacing: 0.05em;
+}
+
+#instruction-text {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-style: italic;
+}
+
+#instruction-text strong {
+  color: var(--gold);
+}
+
+/* Canvas wrap */
+#canvas-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+#canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Bottom controls */
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1.5rem;
+  background: rgba(13, 0, 16, 0.9);
+  border-top: 2px solid var(--purple);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+  flex-wrap: wrap;
+}
+
+#controls label {
+  font-size: 0.8rem;
+  color: #a060c0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* Custom range sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  width: 120px;
+  border-radius: 3px;
+  background: #2a0040;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pumpkin);
+  box-shadow: 0 0 8px var(--pumpkin);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  background: var(--gold);
+  box-shadow: 0 0 14px var(--gold);
+}
+
+/* Buttons */
+button {
+  font-family: 'Creepster', cursive;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 1.2rem;
+  border: 2px solid var(--pumpkin);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--pumpkin);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+  text-shadow: 0 0 8px var(--pumpkin);
+}
+
+button:hover {
+  background: var(--pumpkin);
+  color: #0d0010;
+  box-shadow: 0 0 18px var(--pumpkin);
+  text-shadow: none;
+}
+
+button.danger {
+  border-color: #cc0000;
+  color: #cc0000;
+  text-shadow: 0 0 8px #cc0000;
+}
+
+button.danger:hover {
+  background: #cc0000;
+  color: #fff;
+  box-shadow: 0 0 18px #cc0000;
+}
+
+button.hidden { display: none; }
+
+/* ── Open-mouth glow overlay ─────────────────── */
+#mouth-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(255,107,0,0.18) 0%, rgba(255,107,0,0) 70%);
+  transition: opacity 0.15s ease;
+}
+
+#mouth-glow.active { opacity: 1; }
+
+/* ── Open-time counter badge ─────────────────── */
+#timer-badge {
+  position: fixed;
+  top: 70px;
+  right: 24px;
+  font-family: 'Creepster', cursive;
+  font-size: 2rem;
+  color: var(--gold);
+  text-shadow: 0 0 12px var(--gold);
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#timer-badge.visible { opacity: 1; }
